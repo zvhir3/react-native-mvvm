@@ -31,13 +31,13 @@ const useLoginViewModel = () => {
 
   return {
     username,
-    setUsername,
     password,
-    setPassword,
     isLoading,
     error,
     success,
     login,
+    setUsername,
+    setPassword,
   };
 };
 
