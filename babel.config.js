@@ -6,10 +6,11 @@ module.exports = {
       {
         root: ['./'],
         alias: {
-          '@shared': './src/shared',
-          '@screens': './src/presentations',
-          '@domain': './src/domain',
           '@data': './src/data',
+          '@di': './src/di',
+          '@domain': './src/domain',
+          '@screens': './src/presentations',
+          '@shared': './src/shared',
         },
       },
     ],

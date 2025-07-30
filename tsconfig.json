@@ -3,10 +3,11 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@shared/*": ["src/shared/*"],
-      "@screens/*": ["src/presentations/*"],
+      "@data/*": ["src/data/*"],
+      "@di/*": ["src/di/*"],
       "@domain/*": ["src/domain/*"],
-      "@data/*": ["src/data/*"]
+      "@screens/*": ["src/presentations/*"],
+      "@shared/*": ["src/shared/*"],
     }
   }
 }
