@@ -14,20 +14,24 @@ const useRegisterViewModel = () => {
     const [success, setSuccess] = useState(false);
 
     const register = async () => {
-        setLoading(true)
         setError('');
         setSuccess(false);
 
+        if (password !== confirmPassword) {
+            setError("Passwords do not match");
+            return;
+        }
+
+        setLoading(true);
         try {
-            const result = await authRepo.register(username, email, phone, password)
+            const result = await authRepo.register(username, email, phone, password);
             if (result) {
                 setSuccess(true);
             } else {
-                setError('Registration failed');
+                setError("Registration failed");
             }
-            setLoading(false)
         } catch (e) {
-            setError('Registration failed. Please try again.');
+            setError("Registration failed. Please try again.");
         } finally {
             setLoading(false);
         }
