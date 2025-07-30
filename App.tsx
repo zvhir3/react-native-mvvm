@@ -1,9 +1,9 @@
 import React from 'react';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import LoginScreen from './src/presentations/login/LoginScreen';
-import RegisterScreen from './src/presentations/register/RegisterScreen';
-import RootScreen from './src/presentations/root/RootScreen';
+import LoginScreen from '@screens/login/LoginScreen';
+import RegisterScreen from '@screens/register/RegisterScreen';
+import RootScreen from '@screens/root/RootScreen';
 import { useColorScheme } from 'react-native';
 
 const Stack = createNativeStackNavigator();
