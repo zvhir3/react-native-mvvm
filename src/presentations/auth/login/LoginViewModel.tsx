@@ -1,4 +1,4 @@
-import { RepositoryFactory } from '@di/RepositoryFactory';
+import { RepositoryFactory } from '@shared/di/RepositoryFactory';
 import { useState } from 'react';
 
 const authRepo = RepositoryFactory.getAuthRepository();
@@ -31,13 +31,13 @@ const useLoginViewModel = () => {
 
   return {
     username,
-    setUsername,
     password,
-    setPassword,
     isLoading,
     error,
     success,
     login,
+    setUsername,
+    setPassword,
   };
 };
 
