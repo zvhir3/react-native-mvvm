@@ -1,12 +1,11 @@
-import { User } from "@domain/models/User";
-import { AuthRepository } from "@domain/repositories/AuthRepository";
+import { UserModel } from "@domain/models/UserModel";
 import { ProfileRepository } from "@domain/repositories/ProfileRepository";
 
 export class ProfileRestRepoImpl implements ProfileRepository {
-    async getProfile(id: string): Promise<User> {
+    async getProfile(id: string): Promise<UserModel> {
         try {
-            console.log('Firebase get profile with id: ', id);
-            const user: User = {
+            console.log('Rest api get profile with id: ', id);
+            const user: UserModel = {
                 id,
                 name: 'Test User',
                 email: 'test@example.com',
@@ -14,7 +13,7 @@ export class ProfileRestRepoImpl implements ProfileRepository {
             };
             return user;
         } catch (e) {
-            console.error('Firebase get profile error:', e);
+            console.error('Rest api get profile error:', e);
             throw e;
         }
     }

@@ -2,11 +2,11 @@ import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useColorScheme } from 'react-native';
 import { useEffect, useState } from 'react';
+import { UserModel } from '@domain/models/UserModel';
 import LoginScreen from '@screens/auth/login/LoginScreen';
 import RegisterScreen from '@screens/auth/register/RegisterScreen';
 import RootScreen from '@screens/root/RootScreen';
 import { AuthStorage } from '@shared/helpers/AuthStorage';
-import { User } from '@domain/models/User';
 
 const Stack = createNativeStackNavigator();
 
@@ -18,7 +18,7 @@ function App() {
 
   useEffect(() => {
     (async () => {
-      const user: User | null = await AuthStorage.getUser();
+      const user: UserModel | null = await AuthStorage.getUser();
       setInitialRoute(user ? 'Root' : 'Login');
     })();
   }, []);

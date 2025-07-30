@@ -1,5 +1,5 @@
-import { User } from "@domain/models/User";
+import { UserModel } from "@domain/models/UserModel";
 
 export interface ProfileRepository{
-    getProfile(id: string): Promise<User>
+    getProfile(id: string): Promise<UserModel>
 }

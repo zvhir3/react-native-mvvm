@@ -1,4 +1,4 @@
-import { User } from "@domain/models/User";
+import { UserModel } from "@domain/models/UserModel";
 import { AuthRepository } from "@domain/repositories/AuthRepository";
 import { auth, db } from "@shared/config/firebase_config";
 import { AuthStorage } from "@shared/helpers/AuthStorage";
@@ -10,7 +10,7 @@ export class AuthFirebaseRepoImpl implements AuthRepository {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
 
-      const user: User = {
+      const user: UserModel = {
         id: userCredential.user.uid,
         name: userCredential.user.displayName ?? "",
         email: userCredential.user.email ?? "",
@@ -38,7 +38,7 @@ export class AuthFirebaseRepoImpl implements AuthRepository {
         createdAt: serverTimestamp(),
       });
 
-      const user: User = {
+      const user: UserModel = {
         id: userCredential.user.uid,
         name: username,
         email,
