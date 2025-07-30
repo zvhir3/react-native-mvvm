@@ -1,4 +1,4 @@
-import { User } from "@data/models/User";
+import { User } from "@domain/models/User";
 import { AuthRepository } from "@domain/repositories/AuthRepository";
 import { ProfileRepository } from "@domain/repositories/ProfileRepository";
 

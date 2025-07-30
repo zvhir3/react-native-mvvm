@@ -21,6 +21,8 @@ const firebaseConfig = {
   measurementId: FIREBASE_MEASUREMENT_ID,
 };
 
+console.log("FIREBASE CONFIG:", firebaseConfig);
+
 const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
