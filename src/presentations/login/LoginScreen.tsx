@@ -11,13 +11,13 @@ export default function LoginScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList, Routes.Login>>();
   const {
     username,
-    setUsername,
     password,
-    setPassword,
     isLoading,
     error,
     success,
-    login
+    login,
+    setUsername,
+    setPassword,
   } = useLoginViewModel();
 
   useEffect(() => {
