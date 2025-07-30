@@ -5,12 +5,15 @@ import useProfileViewModel from './ProfileViewModel';
 import { AuthStorage } from '@shared/helpers/AuthStorage';
 
 export default function ProfileScreen() {
-  const { profile, loading, error, loadProfile } = useProfileViewModel();
+  const {
+    profile,
+    loading,
+    error,
+    loadProfile
+  } = useProfileViewModel();
 
   useEffect(() => {
-    AuthStorage.getUser().then((user) => {
-      if (user) loadProfile(user.id);
-    });
+    loadProfile()
   }, []);
 
   if (loading) return <ActivityIndicator size="large" />;
