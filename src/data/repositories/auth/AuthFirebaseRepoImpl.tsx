@@ -10,4 +10,14 @@ export class AuthFirebaseRepoImpl implements AuthRepository {
             return false;
         }
     }
+
+    async register(username: string, email: string, phone: string, password: string): Promise<boolean> {
+        try {
+            console.log('Firebase register with', username, email, phone, password);
+            return true;
+        } catch (e) {
+            console.error('Firebase register error:', e);
+            return false;
+        }
+    }
 }
