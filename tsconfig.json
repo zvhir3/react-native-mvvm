@@ -4,7 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "@data/*": ["src/data/*"],
-      "@di/*": ["src/di/*"],
+      "@di/*": ["src/shared/di/*"],
       "@domain/*": ["src/domain/*"],
       "@screens/*": ["src/presentations/*"],
       "@shared/*": ["src/shared/*"]

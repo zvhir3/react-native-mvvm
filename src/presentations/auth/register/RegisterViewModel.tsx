@@ -1,4 +1,4 @@
-import { RepositoryFactory } from "@di/RepositoryFactory"
+import { RepositoryFactory } from "@shared/di/RepositoryFactory"
 import { useState } from "react"
 
 const authRepo = RepositoryFactory.getAuthRepository();
