@@ -1,3 +1,12 @@
 {
-  "extends": "@react-native/typescript-config"
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["src/shared/*"],
+      "@screens/*": ["src/presentations/*"],
+      "@domain/*": ["src/domain/*"],
+      "@data/*": ["src/data/*"]
+    }
+  }
 }

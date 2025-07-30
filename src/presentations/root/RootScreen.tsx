@@ -1,17 +1,36 @@
 import React from 'react';
-import { View, Text, Button } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Routes } from '../../shared/enums/routes';
-import { RootStackParamList } from '../../shared/types/routes';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import ProductScreen from '@screens/products/ProductScreen';
+import MapScreen from '@screens/map/MapScreen';
+import NotificationsScreen from '@screens/notifications/NotificationScreen';
+import ProfileScreen from '@screens/profile/ProfileScreen';
+import { Routes } from '@shared/enums/routes';
 
-export default function RootScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList, Routes.Root>>();
+const Tab = createBottomTabNavigator();
 
+export default function RootTabs() {
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Root Screen (Home)</Text>
-      <Button title="Logout (Go to Login)" onPress={() => navigation.navigate(Routes.Login)} />
-    </View>
+    <Tab.Navigator initialRouteName={Routes.Products}>
+      <Tab.Screen
+        name={Routes.Products}
+        component={ProductScreen}
+        options={{ tabBarLabel: 'Products' }}
+      />
+      <Tab.Screen
+        name={Routes.Map}
+        component={MapScreen}
+        options={{ tabBarLabel: 'Map' }}
+      />
+      <Tab.Screen
+        name={Routes.Notifcations}
+        component={NotificationsScreen}
+        options={{ tabBarLabel: 'Notifications' }}
+      />
+      <Tab.Screen
+        name={Routes.Profile}
+        component={ProfileScreen}
+        options={{ tabBarLabel: 'Profile' }}
+      />
+    </Tab.Navigator>
   );
 }
