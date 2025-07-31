@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AuthStorage } from '@shared/helpers/AuthStorage';
+import { AppConfig } from '@shared/config/app_config';
 
 export const useAuth = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -9,7 +10,7 @@ export const useAuth = () => {
     const checkAuth = async () => {
       const user = await AuthStorage.getUser();
       setIsLoggedIn(!!user);
-      setTimeout(() => setIsLoading(false), 1200);
+      setTimeout(() => setIsLoading(false), AppConfig.SPLASH_DURATION);
     };
     checkAuth();
   }, []);
