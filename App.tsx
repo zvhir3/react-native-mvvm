@@ -1,39 +1,32 @@
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useColorScheme } from 'react-native';
-import { useEffect, useState } from 'react';
-import { UserModel } from '@domain/models/UserModel';
 import LoginScreen from '@screens/auth/login/LoginScreen';
 import RegisterScreen from '@screens/auth/register/RegisterScreen';
 import RootScreen from '@screens/root/RootScreen';
-import { AuthStorage } from '@shared/helpers/AuthStorage';
+import SplashScreen from '@screens/splash/SplashScreen';
+import { useAuth } from '@shared/hooks/useAuth';
 
 const Stack = createNativeStackNavigator();
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-  const theme = isDarkMode ? DarkTheme : DefaultTheme;
+export default function App() {
+  const theme = useColorScheme() === 'dark' ? DarkTheme : DefaultTheme;
+  const { isLoading, isLoggedIn } = useAuth();
 
-  const [initialRoute, setInitialRoute] = useState<string>();
-
-  useEffect(() => {
-    (async () => {
-      const user: UserModel | null = await AuthStorage.getUser();
-      setInitialRoute(user ? 'Root' : 'Login');
-    })();
-  }, []);
-
-  if (!initialRoute) return null; 
+  if (isLoading) return <SplashScreen />;
 
   return (
     <NavigationContainer theme={theme}>
-      <Stack.Navigator initialRouteName={initialRoute}>
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Register" component={RegisterScreen} />
-        <Stack.Screen name="Root" component={RootScreen} />
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {isLoggedIn ? (
+          <Stack.Screen name="Root" component={RootScreen} />
+        ) : (
+          <>
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="Register" component={RegisterScreen} />
+          </>
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
 }
-
-export default App;
