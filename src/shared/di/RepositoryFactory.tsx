@@ -8,6 +8,7 @@ import { AuthRestRepoImpl } from '@data/repositories/auth/AuthRestRepoImpl';
 
 import { ProfileFirebaseRepoImpl } from '@data/repositories/profile/ProfileFirebaseRepoImpl';
 import { ProfileRestRepoImpl } from '@data/repositories/profile/ProfileRestRepoImpl';
+import { ProfileLocalRepoImpl } from '@data/repositories/profile/ProfileLocalRepoImpl';
 
 import { SourceConfig } from '@shared/config/source_config';
 import { DataSourceType } from '@shared/enums/data_source';
@@ -30,6 +31,8 @@ export const RepositoryFactory = {
         return new ProfileFirebaseRepoImpl();
       case DataSourceType.Rest:
         return new ProfileRestRepoImpl();
+      case DataSourceType.Local:
+        return new ProfileLocalRepoImpl();
       default:
         throw new Error('Unsupported Profile data source');
     }

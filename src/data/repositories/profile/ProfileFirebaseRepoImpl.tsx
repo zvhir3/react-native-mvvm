@@ -1,21 +1,32 @@
-import { User } from "@domain/models/User";
-import { AuthRepository } from "@domain/repositories/AuthRepository";
-import { ProfileRepository } from "@domain/repositories/ProfileRepository";
+// src/data/repositories/profile/ProfileFirebaseRepoImpl.ts
+import { UserModel } from '@domain/models/UserModel';
+import { ProfileRepository } from '@domain/repositories/ProfileRepository';
+import { db } from '@shared/config/firebase_config';
+import { doc, getDoc } from 'firebase/firestore';
 
 export class ProfileFirebaseRepoImpl implements ProfileRepository {
-    async getProfile(id: string): Promise<User> {
-        try {
-            console.log('Firebase get profile with id: ', id);
-            const user: User = {
-                id,
-                name: 'Test User',
-                email: 'test@example.com',
-                phone: '123-456-7890',
-            };
-            return user;
-        } catch (e) {
-            console.error('Firebase get profile error:', e);
-            throw e;
-        }
+  async getProfile(id: string): Promise<UserModel> {
+    try {
+      const userDocRef = doc(db, 'users', id);
+      const userSnapshot = await getDoc(userDocRef);
+
+      if (!userSnapshot.exists()) {
+        throw new Error(`User with id ${id} not found`);
+      }
+
+      const data = userSnapshot.data();
+
+      const user: UserModel = {
+        id,
+        name: data.username ?? '', 
+        email: data.email ?? '',
+        phone: data.phone ?? '',
+      };
+
+      return user;
+    } catch (e) {
+      console.error('Firebase getProfile error:', e);
+      throw e;
     }
+  }
 }

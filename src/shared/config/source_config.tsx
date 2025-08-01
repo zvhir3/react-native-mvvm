@@ -2,5 +2,5 @@ import { DataSourceType } from "@shared/enums/data_source";
 
 export const SourceConfig = {
   auth: DataSourceType.Firebase,    
-  profile: DataSourceType.Rest,  
+  profile: DataSourceType.Local,  
 };
