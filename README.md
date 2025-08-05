@@ -1,97 +1,83 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native MVVM Clean Architecture
 
-# Getting Started
+A **React Native** mobile application starter project implementing **Clean Architecture** with the **MVVM (Model-View-ViewModel)** pattern.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## Project Overview
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+This project is built using React Native and follows a modular, scalable architecture to improve maintainability, testability, and separation of concerns.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Clean Architecture:** Layers separate concerns into `data`, `domain`, and `presentation`.
+- **MVVM Pattern:** Presentation logic is managed through `ViewModels` that connect Views (`Screens`) with domain/business logic.
+- **TypeScript:** Typed codebase for better developer experience and fewer runtime errors.
+- **Dependency Injection:** Shared services and repositories are injected via a factory to promote loose coupling.
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
-```
+## Current Features
 
-## Step 2: Build and run your app
+- Authentication: **Login**, **Logout** and **Session**.
+- View **Profile**.
+- Supports multiple backend data sources:
+  - **Firebase**
+  - **REST API**
+- Switch seamlessly between Local, Firebase or REST API implementations using dependency injection and repository factories.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+---
 
-### Android
+## Inspiration
 
-```sh
-# Using npm
-npm run android
+This project architecture is inspired by the principles described in the book:
 
-# OR using Yarn
-yarn android
-```
+**Clean Architecture: A Craftsman's Guide to Software Structure and Design**  
+by Robert C. Martin (Uncle Bob)  
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Architecture Layers
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 1. Data Layer (`/data`)
 
-```sh
-bundle install
-```
+- Handles data sources, DTOs (Data Transfer Objects), mappers, and repository implementations.
+- Interacts with external systems such as REST APIs, Firebase, or local storage.
+- Transforms data formats between external and domain models.
 
-Then, and every time you update your native dependencies, run:
+### 2. Domain Layer (`/domain`)
 
-```sh
-bundle exec pod install
-```
+- Contains core business models like `UserModel`.
+- Defines abstract repository interfaces.
+- Hosts **Use Cases** (application/business rules) that orchestrate domain logic — currently a placeholder and should be fully implemented to encapsulate business workflows.
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 3. Presentation Layer (`/presentations`)
 
-```sh
-# Using npm
-npm run ios
+- Houses UI components including screens, styles, and ViewModels.
+- ViewModels manage UI state and serve as an intermediary between Views and domain logic.
+- Organized by feature modules (auth, map, notifications, products, profile, root, splash).
 
-# OR using Yarn
-yarn ios
-```
+### 4. Shared (`/shared`)
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+- Contains app-wide configurations (app, Firebase, data sources).
+- Provides dependency injection support (`RepositoryFactory`).
+- Includes enums, helpers, hooks, and TypeScript types for reuse.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+## MVVM Architecture Diagram
 
-Now that you have successfully run the app, let's make changes!
+Below is a diagram illustrating the MVVM pattern adapted in this project:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+![MVVM Architecture Diagram](https://miro.medium.com/v2/resize:fit:1400/1*UDzzNYwInvHg25V_OtWejg.jpeg)
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+---
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Room for Improvement
 
-## Congratulations! :tada:
+- **Use Cases Implementation:** Currently missing or minimal. Complete implementation of use cases will better encapsulate business rules and app logic.
+- **Unit Testing:** Adding comprehensive tests for ViewModels, Use Cases, and Repositories would improve code quality and reliability.
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Feel free to contribute or suggest enhancements!
 
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
